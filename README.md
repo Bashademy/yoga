@@ -15,7 +15,7 @@ There is no build step and nothing to install.
 
 ## Make it yours
 
-`js/config.js` holds the app name, your Buy Me a Coffee address and your source code address. Colours are at the top of `css/style.css`.
+`js/config.js` holds the app name, your Ko-fi (or other support page) address and your source code address. Colours are at the top of `css/style.css`.
 
 ## How it works
 
@@ -25,6 +25,7 @@ There is no build step and nothing to install.
 | `js/sequences.js` | Sequences and sessions, written as `pose:seconds` |
 | `js/figure.js` | Draws a pose from its line |
 | `js/align.js` | Compares a person with a pose and picks one gentle cue |
+| `js/recognise.js` | Names the pose you are in, and measures how long and how steadily you hold it |
 | `js/camera.js` | Camera and MediaPipe Pose, running on the device |
 | `js/player.js` | Practice screen: timer, voice, guidance |
 | `js/app.js` | Pages and navigation |
@@ -35,11 +36,23 @@ Each pose is a short line of limb directions. The same numbers draw the figure a
 
 Add one line to `js/poses.js` (the format is explained at the top of the file), then run `node tests/run.mjs`. The tests check that it draws, that a perfect copy of it passes in both directions, and that simply standing still does not.
 
+## How well it works
+
+Measured on 192 photos from a public yoga set, 12 photos of each of 8 poses in each half. The app had to pick the pose out of all 85 it can check, using the small model that phones run. The settings were tuned on half A only.
+
+| | Half A (tuned on) | Half B (held back) |
+| --- | --- | --- |
+| Right pose named first | 90 of 96 | 87 of 96 |
+| Right pose in the top three | 96 of 96 | 93 of 96 |
+| Sure enough to say a name | 89, of which 86 right | 81, of which 79 right |
+
+Read these with care: only 8 poses were tested, photos in the two halves may show the same people, and still photos are not live practice. The photos are not included here. Steadiness labels and joint angles have not been checked against lab equipment.
+
 ## What the camera can't do
 
 - It checks limb and torso angles in 85 poses. The other 23 are too folded to read, or are inversions where looking at a screen is unsafe. They use voice and timer.
 - It cannot see twists, breath, effort or pain.
-- Tracking is strongest in upright poses. It can fail to find someone who is already tipped over (Dancer, Half Moon), but follows them well if it sees them move into the pose from standing.
+- Tracking is strongest when it sees you move into a pose. If it locks on to something that is not a body, it lets go and looks again.
 
 ## Safety
 
