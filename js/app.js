@@ -195,7 +195,7 @@
   let topic = "";
   function contact() {
     const about_ = topic; topic = "";
-    const other = [C.whatsappUrl && `<a class="btn" target="_blank" rel="noopener" href="${C.whatsappUrl}">WhatsApp</a>`, C.contactEmail && `<a class="btn" href="mailto:${C.contactEmail}?subject=${encodeURIComponent(C.name)}">Email</a>`, C.sourceUrl && `<a class="btn" target="_blank" rel="noopener" href="${C.sourceUrl}/issues/new">Report on GitHub</a>`].filter(Boolean);
+    const other = [C.whatsappUrl && `<a class="btn" target="_blank" rel="noopener" href="${C.whatsappUrl}">WhatsApp</a>`, C.sourceUrl && `<a class="btn" target="_blank" rel="noopener" href="${C.sourceUrl}/issues/new">Report on GitHub</a>`].filter(Boolean);
     const device = `${navigator.userAgent}, ${innerWidth}x${innerHeight}`;
     main.innerHTML = `<section class="band prose"><h1>Contact</h1><p>${C.name} is an early version. If a pose looks wrong, the camera guide misreads you, or you have an idea, please say so. Yoga teachers are especially welcome.</p>
       <form id="fb"><label>What is it about?<select name="topic"><option>Something is wrong</option><option>An idea</option><option>Advice from a yoga teacher</option><option>Something else</option></select></label>
@@ -205,7 +205,14 @@
       <label class="check"><input type="checkbox" id="fb-dev" checked> Include my browser and screen size, to help find the problem</label>
       <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
       <button class="btn main">Send message</button><p id="fb-out" role="status"></p></form>
-      ${other.length ? `<h2>Other ways to reach us</h2><div class="row">${other.join("")}</div>` : ""}</section>`;
+      ${other.length || C.contactEmail ? `<h2>Other ways to reach us</h2>` : ""}
+      ${C.contactEmail ? `<div class="mail"><p><a href="mailto:${C.contactEmail}?subject=${encodeURIComponent(C.name)}">${C.contactEmail}</a></p><div class="row"><button type="button" class="btn" id="copy">Copy address</button><a class="btn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(C.contactEmail)}&su=${encodeURIComponent(C.name)}">Write in Gmail</a></div></div>` : ""}
+      <div class="row">${other.join("")}</div></section>`;
+    if ($("copy")) $("copy").onclick = async e => {
+      const b = e.target;
+      try { await navigator.clipboard.writeText(C.contactEmail); b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy address"; }, 2000); }
+      catch { getSelection().selectAllChildren(main.querySelector(".mail a")); }
+    };
     $("fb").onsubmit = async e => {
       e.preventDefault(); const form = e.target, send = form.querySelector("button"), out = $("fb-out"), data = new URLSearchParams(new FormData(form));
       data.set("form-name", "feedback"); if ($("fb-dev").checked) data.set("device", device);
@@ -213,7 +220,7 @@
       try {
         const r = await fetch(location.pathname, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: data }); if (!r.ok) throw 0;
         form.reset(); out.textContent = "Sent. Thank you for helping.";
-      } catch { out.textContent = `Your message was not sent. Check your connection and try again${other.length ? ", or use another way below" : ""}. Your words are still here.`; }
+      } catch { out.textContent = `Your message was not sent. Check your connection and try again${other.length || C.contactEmail ? ", or use another way below" : ""}. Your words are still here.`; }
       send.disabled = false;
     };
   }
