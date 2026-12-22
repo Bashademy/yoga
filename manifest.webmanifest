@@ -1,8 +1,8 @@
 {
  "id": "./",
- "name": "Open Source Yoga",
- "short_name": "Yoga",
- "description": "Free yoga with live camera guidance that stays on your device.",
+ "name": "OpenYog",
+ "short_name": "OpenYog",
+ "description": "Yoga, open to everyone. Free, with live camera guidance that stays on your device.",
  "lang": "en",
  "categories": [
   "health",
@@ -11,8 +11,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#cdbcf0",
- "theme_color": "#cdbcf0",
+ "background_color": "#2b1238",
+ "theme_color": "#2b1238",
  "icons": [
   {
    "src": "icon-192.png",

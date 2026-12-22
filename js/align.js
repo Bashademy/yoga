@@ -12,7 +12,7 @@
   function target(pose) {
     if (cache[pose.id]) return cache[pose.id];
     const f = Yoga.parse(pose.fig), j = Yoga.joints(f);
-    const t = { styles: [], front: f.view === "f", twist: f.twist, hands: f.freeHands, torso: f.torso.every(v => v.k === 1) ? deg(j.hip, j.neck) : null, limbs: [] };
+    const t = { styles: [], front: f.view === "f", twist: f.twist, rare: f.rare, hands: f.freeHands, torso: f.torso.every(v => v.k === 1) ? deg(j.hip, j.neck) : null, limbs: [] };
     if (!f.noCamera) for (const s of ["A", "B"]) {
       const arm = f.arms[s === "A" ? 0 : 1], leg = f.legs[s === "A" ? 0 : 1];
       t.limbs.push({ part: "arm", s, upper: deg(j["sh" + s], j["el" + s]), lower: deg(j["el" + s], j["wr" + s]), inner: bend(j["sh" + s], j["el" + s], j["wr" + s]),
@@ -76,7 +76,8 @@
     const limbChecks = best.checks.filter(c => c.part !== "torso").length;
     const faults = best.checks.filter(c => Math.abs(c.err) > tol).sort((x, y) => Math.abs(y.err) * y.w - Math.abs(x.err) * x.w);
     let cue = null, turn = false;
-    if (limbChecks < 3) return { seen: false, score: 0, faults: [], cue: "Step back until I can see all of you" };
+    /* Seen from the side the far leg is hidden. Where hands may rest anywhere, one clear leg is enough. */
+    if (limbChecks < (t.hands ? 2 : 3)) return { seen: false, score: 0, faults: [], cue: "Step back until I can see all of you" };
     if (best.score < .7 && !t.twist && Math.abs(up(t.torso ?? 0)) > 45) {
       if (!t.front && wide > .62) { cue = "Turn side-on to the camera"; turn = true; }
       if (t.front && wide < .22) { cue = "Turn to face the camera"; turn = true; }
@@ -96,6 +97,7 @@
     const { who, part } = c;
     if (c.at === "joint") {
       const more = c.err > 0;
+      if (part === "leg" && c.inner < 45 && Math.abs(up(c.want)) < 8 && !more) return "Let your hips sink towards your heels";
       if (part === "leg") return more ? `Straighten your ${who} leg a little` : `Bend your ${who} knee a little more`;
       return more ? `Lengthen your ${who} arm` : `Bend your ${who} elbow a little more`;
     }

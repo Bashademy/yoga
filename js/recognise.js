@@ -30,7 +30,7 @@
   /* Every tracked pose with a closeness score, best first. */
   let pool = null;
   function identify(lm, aspect = 1) {
-    pool ||= Yoga.poses.filter(p => Yoga.target(p).tracked).map(p => ({ p, t: Yoga.target(p) }));
+    pool ||= Yoga.poses.filter(p => Yoga.target(p).tracked && !Yoga.target(p).rare).map(p => ({ p, t: Yoga.target(p) }));
     const P = lm.map(p => ({ x: p.x * aspect, y: -p.y, v: p.visibility ?? 1 }));
     const sh = mid(P[11], P[12]), hp = mid(P[23], P[24]), torso = deg(hp, sh), len = Math.hypot(sh.x - hp.x, sh.y - hp.y) || 1e-6;
     const wide = Math.max(Math.abs(P[11].x - P[12].x), Math.abs(P[23].x - P[24].x) * 1.5) / len;

@@ -13,7 +13,7 @@
     const other = (s, o) => s === "=" ? o : s === "~" ? mirror(o) : limb(s);
     const o = opt.split(" ").filter(Boolean);
     return { view, torso: [torso[0], torso[1] || torso[0]], head: num(H), arms: [a, other(B, a)], legs: [l, other(R, l)],
-      noCamera: o.includes("x"), twist: o.includes("t"), freeHands: o.includes("a"), alsoArms: o.filter(v => v === "H" || v === "U"),
+      noCamera: o.includes("x"), twist: o.includes("t"), rare: o.includes("r"), freeHands: o.includes("a"), alsoArms: o.filter(v => v === "H" || v === "U"),
       level: (o.find(v => v.startsWith("g:")) || "").slice(2).split(",").filter(Boolean),
       prop: o.find(v => /^(chairR?|wall|block)$/.test(v)) };
   }

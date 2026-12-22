@@ -1,6 +1,6 @@
 /* Keeps the app working offline. The pose tracker never changes, so it is kept through updates and
    served from the cache. Everything else asks the network first and falls back to the cache. */
-const APP = "yoga-app-4", VENDOR = "yoga-vendor-1";
+const APP = "yoga-app-7", VENDOR = "yoga-vendor-1";
 const SHELL = ["./", "css/style.css", "icon.svg", "manifest.webmanifest", ...["config", "poses", "figure", "align", "recognise", "sequences", "camera", "player", "app"].map(f => `js/${f}.js`)];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(APP).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "no-cache" }))))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== APP && n !== VENDOR).map(n => caches.delete(n)))).then(() => clients.claim())));

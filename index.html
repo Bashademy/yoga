@@ -2,33 +2,35 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Open Source Yoga</title>
-<meta name="claude:search" content="A free yoga web app called Open Source Yoga. Browse 108 illustrated poses, follow sequences and full guided sessions with a timer and voice, build and share your own sequence, keep a practice diary, and get live posture guidance from the camera. Flat lilac, aubergine and marigold design with drawn figures on a mat. Also known as a yoga pose library, asana guide or AI yoga coach.">
+<title>OpenYog: free, open-source yoga</title>
+<meta name="claude:search" content="A free yoga web app called OpenYog. Browse 159 illustrated poses, follow sequences and full guided sessions with a timer and voice, build and share your own sequence, keep a practice diary, and get live posture guidance from the camera. Flat lilac, aubergine and marigold design with drawn figures on a mat. Also known as a yoga pose library, asana guide or AI yoga coach.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Free, open-source yoga with live camera guidance that stays on your device.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#1d0c27" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#1a0b23" media="(prefers-color-scheme:dark)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Open Source Yoga">
+<meta property="og:title" content="OpenYog: yoga, open to everyone">
 <meta property="og:description" content="Free yoga for everyone. Your camera checks your alignment, and your video never leaves your device.">
-<meta property="og:image" content="https://opensourceyoga.netlify.app/og.png">
-<meta property="og:url" content="https://opensourceyoga.netlify.app/">
+<meta property="og:image" content="https://openyog.netlify.app/og.png">
+<meta property="og:url" content="https://openyog.netlify.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="preload" href="vendor/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/anek-latin-wide.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="skip" href="#main" onclick="document.getElementById('main').focus();return false">Skip to content</a>
-<header><div class="band"><a class="brand" href="#home" data-name>Open Source Yoga</a>
+<header><div class="band"><a class="brand" href="#home"><svg class="logo" viewBox="60 60 392 392" aria-hidden="true"><path class="o" d="M300 103A110 110 0 1 1 212 103"/><circle cx="256" cy="196" r="38"/><path class="l" d="M106 366C186 366 250 416 334 416M406 366C326 366 262 416 178 416"/></svg><span data-name>OpenYog</span></a>
 </div></header>
-<nav aria-label="Main"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5.500v-5.500h-5V20H4Z"/></svg>Home</a><a href="#sessions"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.500v7l5.5-3.500Z"/></svg>Sessions</a><a href="#poses"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M4 10.500h16M12 7.500V14m0 0-4.5 6M12 14l4.5 6"/></svg>Poses</a><a href="#my-sequence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.500h15v13h-15ZM4.5 10.500h15M8.5 4v4M15.5 4v4"/></svg>My yoga</a></nav>
+<nav aria-label="Main"><a href="#home"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5.500v-5.500h-5V20H4Z"/></svg></i>Home</a><a href="#sessions"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.500v7l5.5-3.500Z"/></svg></i>Sessions</a><a href="#poses"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M4 10.500h16M12 7.500V14m0 0-4.5 6M12 14l4.5 6"/></svg></i>Poses</a><a href="#my-sequence"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.500h15v13h-15ZM4.5 10.500h15M8.5 4v4M15.5 4v4"/></svg></i>My yoga</a></nav>
 <main id="main" tabindex="-1"><noscript><p class="band">This app needs JavaScript. Turn it on in your browser settings, then reload.</p></noscript></main>
-<footer><div class="band"><p><b data-name>Open Source Yoga</b> is free for everyone. Practise as much as you like.</p>
-<p class="links"><a href="#about">About and safety</a><a id="source" hidden>Source code</a><span class="coffee" hidden><a target="_blank" rel="noopener">Support this project</a></span></p></div></footer>
+<footer><div class="band"><div><span class="brand"><svg class="logo" viewBox="60 60 392 392" aria-hidden="true"><path class="o" d="M300 103A110 110 0 1 1 212 103"/><circle cx="256" cy="196" r="38"/><path class="l" d="M106 366C186 366 250 416 334 416M406 366C326 366 262 416 178 416"/></svg><span data-name>OpenYog</span></span><p>Yoga, open to everyone. Always free.</p></div>
+<p class="links"><a href="#about">About and safety</a><a href="#contact">Contact</a><a id="source" hidden>Source code</a><span class="coffee" hidden><a target="_blank" rel="noopener">Support this project</a></span></p></div></footer>
 
+<!-- Netlify reads this copy when the site is published, so it knows which fields to accept. The visible form is in js/app.js. -->
+<form name="feedback" data-netlify="true" netlify-honeypot="website" hidden><input name="topic"><input name="pose"><textarea name="message"></textarea><input name="reply"><input name="device"><input name="website"></form>
 <dialog id="setup" aria-labelledby="su-title"><h2 id="su-title"></h2><p id="su-meta"></p>
 <div id="su-len" class="chips" role="group" aria-label="How long to hold" hidden></div>
 <label class="sw"><input type="checkbox" id="su-cam"><span><b>Camera guide</b><small id="su-camnote"></small></span></label>

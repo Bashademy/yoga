@@ -1,6 +1,6 @@
-# Open Source Yoga
+# OpenYog
 
-Free, open-source yoga in the browser: 108 illustrated poses, 8 sequences, 8 guided sessions, free practice that recognises your pose, a private practice diary, sequences you can share as a link, and live alignment guidance from your camera. No account, no ads, no server. Video never leaves the device.
+Free, open-source yoga in the browser: 159 illustrated poses, 8 sequences, 8 guided sessions, free practice that recognises your pose, a private practice diary, sequences you can share as a link, and live alignment guidance from your camera. No account, no ads, no server. Video never leaves the device.
 
 ## Run it
 
@@ -38,7 +38,7 @@ Add one line to `js/poses.js` (the format is explained at the top of the file), 
 
 ## How well it works
 
-Measured on 192 photos from a public yoga set, 12 photos of each of 8 poses in each half. The app had to pick the pose out of all 85 it can check, using the small model that phones run. The settings were tuned on half A only.
+Measured on 192 photos from a public yoga set, 12 photos of each of 8 poses in each half. The app had to pick the pose out of the 85 it could check then, using the small model that phones run. The settings were tuned on half A only.
 
 | | Half A (tuned on) | Half B (held back) |
 | --- | --- | --- |
@@ -50,13 +50,19 @@ Read these with care: only 8 poses were tested, photos in the two halves may sho
 
 ## What the camera can't do
 
-- It checks limb and torso angles in 85 poses. The other 23 are too folded to read, or are inversions where looking at a screen is unsafe. They use voice and timer.
+- It checks limb and torso angles in 102 of 159 poses. The other 57 are too tangled to read, not tested yet, or inversions where looking at a screen is unsafe. They use voice and timer, and your body lines still show except upside down.
+- Free practice chooses between 86 poses. The poses marked `r` in `js/poses.js` are left out until they have been tested on photos.
+- Child's Pose: 15 of 16 side-on photos were accepted with the phone model. Its angles were set from the same photos, so expect a little less in real use.
+
+## Messages from users
+
+The Contact page sends its form to Netlify. Once, in the Netlify project, open Forms, choose Enable form detection, then publish again. Add your email under form notifications. To show an email or WhatsApp button as well, fill in `contactEmail` or `whatsappUrl` in `js/config.js`. Those are public.
 - It cannot see twists, breath, effort or pain.
 - Tracking is strongest when it sees you move into a pose. If it locks on to something that is not a body, it lets go and looks again.
 
 ## Safety
 
-Open Source Yoga is not medical advice. The instructions and cautions should be reviewed by a qualified yoga teacher before you promote the app widely. Corrections are very welcome.
+OpenYog is not medical advice. The instructions and cautions should be reviewed by a qualified yoga teacher before you promote the app widely. Corrections are very welcome.
 
 ## Licence
 

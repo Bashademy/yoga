@@ -46,11 +46,11 @@
       tips(); return open_();
     }
     const tracked = new Set(steps.filter(s => Yoga.target(s.pose).tracked).map(s => s.pose.id)).size, total = new Set(steps.map(s => s.pose.id)).size;
-    const why = Yoga.camera.blocked();
+    const why = Yoga.camera.blocked(), shown = steps.some(s => s.pose.group !== "Upside down");
     $("su-title").textContent = p.name;
     $("su-meta").textContent = `${mins(Yoga.seconds(p))}. ${total === 1 ? "One pose" : total + " poses"}.`;
-    $("su-cam").checked = prefs.camera && !why && tracked > 0; $("su-cam").disabled = !!why || !tracked;
-    $("su-camnote").textContent = why || (!tracked ? "This pose is guided by voice and timer only." :
+    $("su-cam").checked = prefs.camera && !why && shown; $("su-cam").disabled = !!why || !shown;
+    $("su-camnote").textContent = why || (!shown ? "Off for this pose, so you never turn your head to look at a screen. Voice and timer guide you." : !tracked ? "Shows your body lines. This pose has no corrections yet, so voice guides you. The video stays on this device." :
       (tracked < total ? `Checks your alignment in ${tracked} of the ${total} poses; voice guides the rest. ` : "Checks your alignment as you move. ") + "The video stays on this device.");
     $("su-voice").checked = prefs.voice; $("su-precise").checked = prefs.precise;
     tips(); open_();
@@ -87,7 +87,7 @@
       try {
         await Yoga.camera.start($("pl-video"), lm => { if (run === mine) { loading(); frame(lm); } }, {
           progress: f => run === mine && loading(`Getting the camera guide ready, ${Math.round(f * 100)}%`, f),
-          idle: () => !program?.free && !placing && i >= 0 && !guided(),
+          idle: () => !program?.free && !placing && i >= 0 && !guided() && upside(),
           lost: () => run === mine && noCamera("The camera stopped."),
         });
         if (here()) loading("Almost ready", 1);
@@ -174,6 +174,8 @@
     const s = steps[i]; if (!s || s.side !== "r" || !votes) return;
     const { true: a, false: b } = votes; if (Math.max(a, b) > 12) facing[s.pose.id] = a > b;
   }
+  /* Nobody should turn their head to a screen while upside down, so nothing is drawn there. */
+  const upside = () => steps[i].pose.group === "Upside down";
   const guided = () => camOn && Yoga.target(steps[i].pose).tracked;
 
   function tick() {
@@ -212,7 +214,7 @@
     follow(lm, v);
     if (program.free) return freeFrame(lm, v.videoWidth / v.videoHeight);
     if (placing) return findFrame(lm);
-    if (!guided()) { draw(lm); status("Voice guidance for this pose"); $("pl-match").style.width = "0"; return; }
+    if (!guided()) { draw(upside() ? null : lm); status(lm && !upside() ? "Follow the voice" : "Voice guides this pose"); $("pl-match").style.width = "0"; return; }
     const m = lm ? Yoga.align(lm, s.pose, { aspect: v.videoWidth / v.videoHeight, tolerance: prefs.precise ? 13 : 20, last: match }) : { seen: false, score: 0, faults: [], cue: "Step into view" };
     if (match?.score && m.seen) m.score = match.score * .7 + m.score * .3;
     /* Same way round as the first side? Say so, rather than correcting a pose that is fine. */
