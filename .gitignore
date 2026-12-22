@@ -1,0 +1,4 @@
+# Datasets, models and recordings stay on this computer, never on GitHub.
+data/
+*.zip
+*.task

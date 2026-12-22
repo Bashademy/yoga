@@ -59,7 +59,7 @@
         for (const side of m[4] === "x2" ? ["r", "l"] : [m[4] || ""]) {
           const fresh = !seen.has(pose.id); seen.add(pose.id);
           out.push({ pose, part, hold: +m[2], breath: m[3] || "", side, round: repeat > 1 ? [r + 1, repeat] : null,
-            prep: flow ? 0 : side === "l" ? 6 : fresh ? 12 : 6, talk: !flow && fresh });
+            prep: flow ? 0 : side === "l" ? 6 : fresh ? Math.max(12, Math.ceil((pose.name + " " + pose.steps.join(" ")).split(" ").length / 2.2) + 2) : 6, talk: !flow && fresh });
         }
       }
     return out;

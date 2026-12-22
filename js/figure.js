@@ -84,16 +84,17 @@
     return "";
   }
 
-  /* opts: flip, hot (limbs to highlight), mat (draw the mat), box / cx (fixed frame size and centre) */
+  /* opts: flip, hot (limbs to highlight), mat (draw the mat), box / cx (fixed frame size and centre),
+           crop (no empty space above low poses) */
   function svg(str, opts = {}) {
     const f = typeof str === "string" ? parse(str) : str, j = opts.joints || joints(f);
     const xs = Object.values(j).map(p => p.x), ys = Object.values(j).map(p => p.y);
     let x0 = Math.min(Math.min(...xs) - 5, j.head.x - 13), x1 = Math.max(Math.max(...xs) + 5, j.head.x + 13), y1 = Math.max(Math.max(...ys) + 4, j.head.y + 14);
     if (f.prop === "chairR") x1 += 24;
     if (f.prop === "wall") y1 = Math.max(y1, 74);
-    const cx = opts.cx ?? (x0 + x1) / 2, S = opts.box ? Math.max(opts.box, opts.cx === undefined ? x1 - x0 : 0, y1) : Math.max(x1 - x0, y1, 84), w = S;
+    const cx = opts.cx ?? (x0 + x1) / 2, S = opts.box ? Math.max(opts.box, opts.cx === undefined ? x1 - x0 : 0, y1) : Math.max(x1 - x0, y1, 84), w = S, H = opts.crop ? Math.max(y1, 24) : S;
     const mat = opts.mat === false ? "" : `<rect class="mat" x="${n(cx - w / 2)}" y="-3" width="${n(w)}" height="3" rx="1.5"/>`;
-    return `<svg class="fig" viewBox="${n(cx - w / 2)} ${n(-S)} ${n(w)} ${n(S + 4)}" aria-hidden="true" focusable="false"><g transform="${opts.flip ? `translate(${n(2 * cx)} 0) scale(-1 -1)` : "scale(1 -1)"}">${mat}${props(f, j)}${body(f, j, opts.hot)}</g></svg>`;
+    return `<svg class="fig" viewBox="${n(cx - w / 2)} ${n(-H)} ${n(w)} ${n(H + 4)}" aria-hidden="true" focusable="false"><g transform="${opts.flip ? `translate(${n(2 * cx)} 0) scale(-1 -1)` : "scale(1 -1)"}">${mat}${props(f, j)}${body(f, j, opts.hot)}</g></svg>`;
   }
   Object.assign(Yoga, { parse, joints, svg });
 })();

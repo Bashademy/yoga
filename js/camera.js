@@ -13,15 +13,31 @@
     return "";
   };
   const script = src => new Promise((ok, no) => {
-    const s = Object.assign(document.createElement("script"), { src, crossOrigin: "anonymous", onload: ok, onerror: () => no(new Error("Could not load the pose tracker.")) });
+    const s = Object.assign(document.createElement("script"), { src, crossOrigin: "anonymous", onload: ok, onerror: () => no(new Error(OFFLINE)) });
     document.head.append(s);
   });
-  async function load() {
+  const small = (navigator.hardwareConcurrency || 4) <= 4 || /Android|iPhone|iPad/.test(navigator.userAgent);
+  const OFFLINE = "The pose guide could not download. Check your connection and try again.";
+  /* Fetches the model files first, counting bytes, so a slow connection sees real progress.
+     The browser keeps them, so the tracker then loads them without downloading again. */
+  async function fetchFiles(progress) {
+    if (location.protocol === "file:") return;
+    const simd = WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11]));
+    const bin = `pose_solution_${simd ? "simd_" : ""}wasm_bin`, MB = 1e6;
+    const files = [[bin + ".wasm", 6.1 * MB], ["pose_solution_packed_assets.data", 2.96 * MB], [small ? "pose_landmark_lite.tflite" : "pose_landmark_full.tflite", small ? 2.82 * MB : 6.44 * MB], [bin + ".js", .28 * MB]];
+    const total = files.reduce((n, f) => n + f[1], 0); let got = 0;
+    await Promise.all(files.map(async ([name]) => {
+      const r = await fetch(base + name); if (!r.ok) throw new Error(OFFLINE);
+      const read = r.body.getReader();
+      for (;;) { const { done, value } = await read.read(); if (done) break; got += value.length; progress?.(Math.min(.99, got / total)); }
+    })).catch(() => { throw new Error(OFFLINE); });
+  }
+  async function load(progress) {
     if (pose) return pose;
     loading ||= (async () => {
+      await fetchFiles(progress);
       if (!window.Pose) await script(base + "pose.js");
       const p = new window.Pose({ locateFile: f => base + f });
-      const small = (navigator.hardwareConcurrency || 4) <= 4 || /Android|iPhone|iPad/.test(navigator.userAgent);
       p.setOptions({ modelComplexity: small ? 0 : 1, smoothLandmarks: true, minDetectionConfidence: .5, minTrackingConfidence: .5 });
       p.onResults(r => result = r.poseLandmarks || null);
       await p.initialize();
@@ -43,8 +59,10 @@
       return quality >= .45 ? lm : null;
     };
   }
-  /* Calls onFrame(landmarks or null) for each frame until stop(). */
-  async function start(video, onFrame) {
+  /* Calls onFrame(landmarks or null) for each frame until stop().
+     on.progress(0..1) while the model downloads, on.lost() if the camera is taken away,
+     on.idle() returns true while tracking isn't needed, which saves battery. */
+  async function start(video, onFrame, on = {}) {
     const why = blocked(); if (why) throw new Error(why);
     const run = ++running;
     let media;
@@ -55,13 +73,14 @@
     }
     if (run !== running) { media.getTracks().forEach(t => t.stop()); return; }
     stream = media; video.srcObject = media; await video.play().catch(() => {});
-    const p = await load();
+    media.getVideoTracks()[0].onended = () => { if (run === running) on.lost?.(); };
+    const p = await load(on.progress);
     if (run !== running) return;
     const look = finder(p, video); p.reset();
     let last = 0;
     const loop = async now => {
       if (run !== running) return;
-      if (now - last > 60 && video.readyState >= 2 && !document.hidden) { last = now; try { const seen = await look(); if (run === running) onFrame(seen); } catch (e) { console.error(e); } }
+      if (now - last > 60 && video.readyState >= 2 && !document.hidden) { last = now; try { const seen = on.idle?.() ? null : await look(); if (run === running) onFrame(seen); } catch (e) { console.error(e); } }
       if (run === running) requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
@@ -71,5 +90,7 @@
     stream?.getTracks().forEach(t => t.stop()); stream = null;
     if (video) video.srcObject = null;
   }
+  /* Coming back from another app or a phone call can leave the picture frozen. */
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && stream) document.getElementById("pl-video")?.play().catch(() => {}); });
   Yoga.camera = { start, stop, blocked };
 })();

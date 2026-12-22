@@ -3,6 +3,6 @@ globalThis.Yoga = {
   config: {
     name: "Open Source Yoga",
     supportUrl: "https://ko-fi.com/piushan",   // leave empty to hide the support links
-    sourceUrl: "",    // e.g. "https://github.com/yourname/opensourceyoga"
+    sourceUrl: "https://github.com/Bashademy/yoga",   // leave empty to hide the source link
   },
 };

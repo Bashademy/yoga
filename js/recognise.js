@@ -83,7 +83,7 @@
         }
         if (!held && calm > .8 && top.score > .68 && top.score - second.score > .012) { held = top.pose; heldFor = 0; }
         const r = held ? rank.find(r => r.pose === held) : null;
-        return { pose: held, flip: r?.flip ?? false, seconds: heldFor, still, speed, guesses: rank.slice(0, 3) };
+        return { pose: held, flip: r?.flip ?? false, swap: r?.swap ?? false, seconds: heldFor, still, speed, guesses: rank.slice(0, 3) };
       },
       forget() { prev = null; calm = 0; held = null; heldFor = 0; rivalFor = 0; speed = 9; avg.clear(); },
     };
@@ -102,10 +102,11 @@
       result() {
         const t0 = path[0]?.now ?? 0, end = path.at(-1)?.now ?? 0, pts = path.filter(p => p.now - t0 > 1500 && end - p.now > 1200); // leave out settling in and stepping out
         if (pts.length < 15) return { seconds: 0, sway: null, angles: {} };
-        let sum = 0, n = 0;
+        let sum = 0, n = 0, a = 0, b = 0, sx = 0, sy = 0;     // a..b is a sliding two-second window
         for (const p of pts) {
-          const near = pts.filter(q => Math.abs(q.now - p.now) <= 1000), mx = near.reduce((s, q) => s + q.x, 0) / near.length, my = near.reduce((s, q) => s + q.y, 0) / near.length;
-          sum += ((p.x - mx) ** 2 + (p.y - my) ** 2) / p.len ** 2; n++;
+          while (b < pts.length && pts[b].now - p.now <= 1000) { sx += pts[b].x; sy += pts[b].y; b++; }
+          while (p.now - pts[a].now > 1000) { sx -= pts[a].x; sy -= pts[a].y; a++; }
+          sum += ((p.x - sx / (b - a)) ** 2 + (p.y - sy / (b - a)) ** 2) / p.len ** 2; n++;
         }
         const out = {}; for (const k in angles) if (angles[k].n > 10) out[k] = Math.round(angles[k].sum / angles[k].n);
         return { seconds: Math.round((end - t0) / 1000), sway: Math.sqrt(sum / n), angles: out };

@@ -3,10 +3,19 @@
 <head>
 <meta charset="utf-8">
 <title>Open Source Yoga</title>
-<meta name="claude:search" content="A free yoga web app called Open Source Yoga. Browse 108 illustrated poses, follow sequences and full guided sessions with a timer and voice, build your own sequence, and get live posture guidance from the camera. Flat lilac, aubergine and marigold design with drawn figures on a mat. Also known as a yoga pose library, asana guide or AI yoga coach.">
+<meta name="claude:search" content="A free yoga web app called Open Source Yoga. Browse 108 illustrated poses, follow sequences and full guided sessions with a timer and voice, build and share your own sequence, keep a practice diary, and get live posture guidance from the camera. Flat lilac, aubergine and marigold design with drawn figures on a mat. Also known as a yoga pose library, asana guide or AI yoga coach.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Free, open-source yoga with live camera guidance that stays on your device.">
-<meta name="theme-color" content="#cdbcf0">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#1d0c27" media="(prefers-color-scheme:dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Open Source Yoga">
+<meta property="og:description" content="Free yoga for everyone. Your camera checks your alignment, and your video never leaves your device.">
+<meta property="og:image" content="https://opensourceyoga.netlify.app/og.png">
+<meta property="og:url" content="https://opensourceyoga.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="vendor/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
@@ -14,30 +23,36 @@
 <body>
 <a class="skip" href="#main" onclick="document.getElementById('main').focus();return false">Skip to content</a>
 <header><div class="band"><a class="brand" href="#home" data-name>Open Source Yoga</a>
-<nav aria-label="Main"><a href="#sessions">Sessions</a><a href="#poses">Poses</a><a href="#my-sequence">My sequence</a></nav></div></header>
-<main id="main" tabindex="-1"></main>
+</div></header>
+<nav aria-label="Main"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5.500v-5.500h-5V20H4Z"/></svg>Home</a><a href="#sessions"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.500v7l5.5-3.500Z"/></svg>Sessions</a><a href="#poses"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M4 10.500h16M12 7.500V14m0 0-4.5 6M12 14l4.5 6"/></svg>Poses</a><a href="#my-sequence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.500h15v13h-15ZM4.5 10.500h15M8.5 4v4M15.5 4v4"/></svg>My yoga</a></nav>
+<main id="main" tabindex="-1"><noscript><p class="band">This app needs JavaScript. Turn it on in your browser settings, then reload.</p></noscript></main>
 <footer><div class="band"><p><b data-name>Open Source Yoga</b> is free for everyone. Practise as much as you like.</p>
 <p class="links"><a href="#about">About and safety</a><a id="source" hidden>Source code</a><span class="coffee" hidden><a target="_blank" rel="noopener">Support this project</a></span></p></div></footer>
 
 <dialog id="setup" aria-labelledby="su-title"><h2 id="su-title"></h2><p id="su-meta"></p>
+<div id="su-len" class="chips" role="group" aria-label="How long to hold" hidden></div>
 <label class="sw"><input type="checkbox" id="su-cam"><span><b>Camera guide</b><small id="su-camnote"></small></span></label>
-<label class="sw"><input type="checkbox" id="su-voice"><span><b>Voice</b><small>Speaks each pose and adjustment aloud.</small></span></label>
+<label class="sw"><input type="checkbox" id="su-voice"><span><b>Sound</b><small>A voice for each pose and adjustment, and a soft bell.</small></span></label>
 <label class="sw"><input type="checkbox" id="su-precise"><span><b>Finer corrections</b><small>Points out smaller differences. Leave off if you are new.</small></span></label>
-<p id="su-tips">Put your device two or three metres away at about hip height, with light in front of you and your whole body in view.</p>
+<p id="su-tips">Prop your phone two or three metres away at about hip height, with light in front of you. Turn it sideways for poses on the floor.</p>
 <p class="fine">Move slowly and stop if anything hurts. This is not medical advice.</p>
 <div class="row"><button class="btn main" id="su-go">Begin</button><button class="btn" id="su-close">Not now</button></div></dialog>
 
 <section id="player" hidden aria-label="Practice">
   <div id="pl-stage"><div id="pl-cam"><canvas id="pl-glow" width="24" height="32"></canvas><div id="pl-view"><video id="pl-video" playsinline muted></video><canvas id="pl-canvas"></canvas></div></div><div id="pl-fig" aria-hidden="true"></div>
-    <p id="pl-notice" role="status" hidden></p></div>
+    <p id="pl-notice" role="status" hidden></p>
+    <div id="pl-load" role="status" hidden><p></p><i><b id="pl-loadbar"></b></i></div></div>
   <div id="pl-words"><p id="pl-cue" aria-live="polite"></p><div id="pl-track"><span id="pl-status"></span><i><b id="pl-match"></b></i></div></div>
   <div id="pl-side-panel">
     <div id="pl-head"><p id="pl-part"></p><h2 id="pl-name"></h2><p id="pl-side"></p></div>
     <div id="pl-timer"><div class="clock"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="air" cx="18" cy="18" r="13"/><circle class="trk" cx="18" cy="18" r="15.9155"/><circle id="pl-ring" cx="18" cy="18" r="15.9155" pathLength="100"/></svg><b id="pl-time"></b></div>
     <p id="pl-phase"></p></div><ol id="pl-steps"></ol><p id="pl-next"></p></div>
-  <div id="pl-ctrl"><button id="pl-voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.5Z"/><path class="i-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="i-off" d="m16 9.500 5 5m0-5-5 5"/></svg><span>Voice on</span></button><button id="pl-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5.5v13L9 12Z"/></svg><span>Back</span></button><button id="pl-pause" class="pp"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8.5 5v14M15.5 5v14"/><path class="i-play" d="M8 5v14l11-7Z"/></svg><span>Pause</span></button><button id="pl-skip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5.5v13L15 12Z"/></svg><span>Skip</span></button><button id="pl-exit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>End</span></button></div>
+  <div id="pl-ctrl"><button id="pl-voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="i-on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="i-off" d="m16 9.5 5 5m0-5-5 5"/></svg><span>Sound on</span></button><button id="pl-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5.5v13L9 12Z"/></svg><span>Back</span></button><button id="pl-pause" class="pp"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8.5 5v14M15.5 5v14"/><path class="i-play" d="M8 5v14l11-7Z"/></svg><span>Pause</span></button><button id="pl-skip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5.5v13L15 12Z"/></svg><span>Skip</span></button><button id="pl-exit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>End</span></button></div>
   <div id="pl-prog"><i id="pl-bar"></i></div>
 </section>
+<dialog id="leave" aria-labelledby="lv-title"><h2 id="lv-title">End your practice?</h2><p id="lv-text"></p>
+<div class="row"><button class="btn main" id="lv-stay">Keep going</button><button class="btn" id="lv-end">End practice</button></div></dialog>
+
 <section id="done" hidden aria-labelledby="done-h"><div><div id="done-fig" aria-hidden="true"></div><h2 id="done-h">Practice complete</h2><p id="done-text"></p><div id="done-list"></div><div class="row"><button class="btn main" id="done-close">Finish</button><button class="btn" id="done-save" hidden>Add to my sequence</button><button class="btn" id="done-again">Practise again</button></div><p class="coffee" hidden>If this helped, you can <a target="_blank" rel="noopener">support this project</a>.</p></div></section>
 
 <script src="js/config.js"></script><script src="js/poses.js"></script><script src="js/figure.js"></script><script src="js/align.js"></script><script src="js/recognise.js"></script><script src="js/sequences.js"></script>

@@ -73,7 +73,7 @@
       const bonus = opts.last && opts.last.flip === flip && opts.last.swap === swap && opts.last.limbs === limbs ? .05 : 0;
       if (!best || score + bonus > best.rank) best = { rank: score + bonus, score, flip, swap, limbs, checks };
     }
-    const limbChecks = best.checks.length - 1;
+    const limbChecks = best.checks.filter(c => c.part !== "torso").length;
     const faults = best.checks.filter(c => Math.abs(c.err) > tol).sort((x, y) => Math.abs(y.err) * y.w - Math.abs(x.err) * x.w);
     let cue = null, turn = false;
     if (limbChecks < 3) return { seen: false, score: 0, faults: [], cue: "Step back until I can see all of you" };

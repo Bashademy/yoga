@@ -1,6 +1,6 @@
 # Open Source Yoga
 
-Free, open-source yoga in the browser: 108 illustrated poses, 8 sequences, 8 guided sessions, and live alignment guidance from your camera. No account, no ads, no server. Video never leaves the device.
+Free, open-source yoga in the browser: 108 illustrated poses, 8 sequences, 8 guided sessions, free practice that recognises your pose, a private practice diary, sequences you can share as a link, and live alignment guidance from your camera. No account, no ads, no server. Video never leaves the device.
 
 ## Run it
 
@@ -8,7 +8,7 @@ The camera only works on `localhost` or an `https` address.
 
 - **On Windows:** double-click `start.bat` (needs Python or Node.js). Keep its window open while you use the app.
 - **On any computer:** open a terminal in this folder, run `python3 -m http.server 8000` (or `npx serve`), and visit http://localhost:8000.
-- **Online, no code:** drag this folder onto https://app.netlify.com/drop.
+- **Online, no code:** drag this folder onto your project's deploy area on Netlify. Move the `data` folder out first: it is for training files and must not be published.
 - **Online, with GitHub:** push this folder to a repository's `main` branch, then choose Settings > Pages > Source > Deploy from a branch, and pick `main` and `/ (root)`. Every push publishes the app.
 
 There is no build step and nothing to install.
